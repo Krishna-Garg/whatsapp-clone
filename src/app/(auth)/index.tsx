@@ -7,27 +7,28 @@ import { router, useRootNavigationState } from "expo-router";
 
 const Auth = () => {
     const [isLoading, setIsLoading] = useState(true);
-    const rootNavigationState = useRootNavigationState();
-    useEffect(() => {
-        if (rootNavigationState?.key){
-            router.push("/login");
-        }
-    }, [rootNavigationState]);
-
-    // let navigate_to_welcome = () => {
-    //     router.push("/login");
-    // };
-
-
-    // let loading_timeout = () => {
-    //     setTimeout(() => {
-    //         setIsLoading(false);
-    //         setTimeout(navigate_to_welcome, 3000);
-    //     });
-    // };
+    //Used when doing production login but it is crashing so will do it later
+    // const rootNavigationState = useRootNavigationState();
     // useEffect(() => {
-    //     setTimeout(loading_timeout, 2000);
-    // }, []);
+    //     if (rootNavigationState?.key){
+    //         router.push("/login");
+    //     }
+    // }, [rootNavigationState]);
+
+    let navigate_to_welcome = () => {
+        router.push("/login");
+    };
+
+
+    let loading_timeout = () => {
+        setTimeout(() => {
+            setIsLoading(false);
+            setTimeout(navigate_to_welcome, 3000);
+        });
+    };
+    useEffect(() => {
+        setTimeout(loading_timeout, 2000);
+    }, []);
     
 
     return (

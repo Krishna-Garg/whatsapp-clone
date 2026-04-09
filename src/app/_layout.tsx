@@ -22,7 +22,9 @@ const RootNavigation = () => {
     //     );
     // }
 
-
+    useEffect(()=>{
+        SplashScreen.hideAsync();
+    })
 
     return (
         // screenOptions={{headerShown: false}}
