@@ -13,53 +13,60 @@ import {
     ActivityIndicator,
     Alert,
 } from 'react-native';
+import { router } from 'expo-router';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function login({ navigation }: { navigation: any }) {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    // const [email, setEmail] = useState('');
+    // const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const [request, response, promptAsync] = Google.useAuthRequest({
-        clientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
-    });
+    //Below is the corrected code written to do authentication but the clientId thing is giving me headaches, I cannot wrap my head around it so we will skip it for the sake of UI
 
-    React.useEffect(() => {
-        if (response?.type === 'success' && response.authentication) {
-            handleGoogleSignIn(response.authentication.accessToken);
-        }
-    }, [response]);
+    // const [request, response, promptAsync] = Google.useAuthRequest({
+    //     clientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
+    // });
 
-    const handleEmailPasswordLogin = async () => {
-        if (!email || !password) {
-            Alert.alert('Error', 'Please enter email and password');
-            return;
-        }
+    // React.useEffect(() => {
+    //     if (response?.type === 'success' && response.authentication) {
+    //         handleGoogleSignIn(response.authentication.accessToken);
+    //     }
+    // }, [response]);
 
-        setLoading(true);
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-            navigation.replace('MainStack');
-        } catch (error: any) {
-            Alert.alert('Login Failed', error.message);
-        } finally {
-            setLoading(false);
-        }
-    };
+    // const handleEmailPasswordLogin = async () => {
+    //     if (!email || !password) {
+    //         Alert.alert('Error', 'Please enter email and password');
+    //         return;
+    //     }
 
-    const handleGoogleSignIn = async (accessToken: string) => {
-        setLoading(true);
-        try {
-            const credential = GoogleAuthProvider.credential(null, accessToken);
-            await signInWithCredential(auth, credential);
-            navigation.replace('MainStack');
-        } catch (error: any) {
-            Alert.alert('Google Sign-In Failed', error.message);
-        } finally {
-            setLoading(false);
-        }
-    };
+    //     setLoading(true);
+    //     try {
+    //         await signInWithEmailAndPassword(auth, email, password);
+    //         navigation.replace('MainStack');
+    //     } catch (error: any) {
+    //         Alert.alert('Login Failed', error.message);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+
+    // const handleGoogleSignIn = async (accessToken: string) => {
+    //     setLoading(true);
+    //     try {
+    //         const credential = GoogleAuthProvider.credential(null, accessToken);
+    //         await signInWithCredential(auth, credential);
+    //         navigation.replace('MainStack');
+    //     } catch (error: any) {
+    //         Alert.alert('Google Sign-In Failed', error.message);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+
+    const handleSignIn = () => {
+        router.push("/(main)");
+    }
 
     return (
         <View style={styles.container}>
@@ -68,25 +75,26 @@ export default function login({ navigation }: { navigation: any }) {
             <TextInput
                 style={styles.input}
                 placeholder="Email"
-                value={email}
-                onChangeText={setEmail}
-                editable={!loading}
+                // value={email}
+                // onChangeText={setEmail}
+                // editable={!loading}
                 keyboardType="email-address"
             />
 
             <TextInput
                 style={styles.input}
                 placeholder="Password"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-                editable={!loading}
+                // value={password}
+                // onChangeText={setPassword}
+                // secureTextEntry
+                // editable={!loading}
             />
 
             <TouchableOpacity
-                style={[styles.button, loading && styles.buttonDisabled]}
-                onPress={handleEmailPasswordLogin}
-                disabled={loading}
+                // style={[styles.button, loading && styles.buttonDisabled]}
+                // onPress={handleEmailPasswordLogin}
+                // disabled={loading}
+                onPress={handleSignIn}
             >
                 {loading ? (
                     <ActivityIndicator color="#fff" />
@@ -96,9 +104,10 @@ export default function login({ navigation }: { navigation: any }) {
             </TouchableOpacity>
 
             <TouchableOpacity
-                style={[styles.googleButton, !request && styles.buttonDisabled]}
-                onPress={() => promptAsync()}
-                disabled={loading || !request}
+                // style={[styles.googleButton, !request && styles.buttonDisabled]}
+                // onPress={() => promptAsync()}
+                // disabled={loading || !request}
+                onPress={handleSignIn}
             >
                 <Text style={styles.buttonText}>Sign In with Google</Text>
             </TouchableOpacity>

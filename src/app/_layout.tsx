@@ -6,25 +6,28 @@ import { Redirect, Slot, Stack } from "expo-router";
 SplashScreen.preventAutoHideAsync();
 const RootNavigation = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [isReady, setIsReady] = useState(false);
+    // const [isReady, setIsReady] = useState(false);
 
-    useEffect(() => {
-        const prepare = async() =>{
-            await new Promise(resolve => setTimeout(resolve, 4000));
-            setIsReady(true);
-            await SplashScreen.hideAsync();
-        };
-        prepare();
-    }, []);
-    if(!isReady){
-        return(
-            <ActivityIndicator />
-        );
-    }
+    // useEffect(() => {
+    //     const prepare = async() =>{
+    //         await new Promise(resolve => setTimeout(resolve, 4000));
+    //         setIsReady(true);
+    //         await SplashScreen.hideAsync();
+    //     };
+    //     prepare();
+    // }, []);
+    // if(!isReady){
+    //     return(
+    //         <ActivityIndicator />
+    //     );
+    // }
+
+
+
     return (
         // screenOptions={{headerShown: false}}
         <>
-            <Slot screenOptions={{headerShown: false}}/>
+            <Stack screenOptions={{headerShown: false}}/>
             { isLoggedIn ? ( <Redirect href="/(main)" /> ) : ( <Redirect href="/(auth)" /> ) }
         </>
     );
